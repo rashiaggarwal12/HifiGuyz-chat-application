@@ -1,6 +1,10 @@
 # HifiGuyz – Language Exchange Chat & Video Calls
 
+**Live demo: [hifiguyz.onrender.com](https://hifiguyz.onrender.com)**
+
 HifiGuyz is a full-stack language exchange app. People sign up with the language they speak and the language they're learning, find partners who match, and practice through real-time chat and video calls. Partners can correct each other's messages inline, and the app tracks practice stats and daily streaks.
+
+> The demo runs on Render's free plan, so the first visit after a quiet period can take up to a minute while the server wakes up.
 
 ## Features
 
@@ -98,12 +102,24 @@ npm run dev
 ```
 
 ```bash
-# terminal 2 – app on http://localhost:5173
+# terminal 2 – app on http://localhost:5174
 cd frontend
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5174.
+
+## Deployment
+
+The app deploys as a single Node web service: the backend serves the built frontend and the API from the same origin, so cookies and CORS need no extra setup. The live demo runs on [Render](https://render.com).
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Start command | `npm start` |
+| Environment variables | `MONGO_URI`, `JWT_SECRET_KEY`, `STREAM_API_KEY`, `STREAM_API_SECRET`, `VITE_STREAM_API_KEY`, and `NODE_ENV=production` |
+
+The host sets `PORT`. In MongoDB Atlas, allow the host's IP addresses under Network Access (or `0.0.0.0/0`).
 
 ## API Overview
 
